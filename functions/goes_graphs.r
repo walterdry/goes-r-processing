@@ -1,5 +1,5 @@
 #Función para crear la gráfica
-g16.graph <- function(nomb, dat, lon, lat, band, shp){
+g16.graph <- function(nomb, dat, lon, lat, band, shp, g){
 
   par(mar = c(3,6,1,3))
   
@@ -39,11 +39,11 @@ g16.graph <- function(nomb, dat, lon, lat, band, shp){
        col = ifelse(band <= 7, 'yellow', 'black'))
 
   # Poner Logo
-  g<-readPNG("logo/Logo.png")
+  
   showlatlogo1 <- (max(lat) - min(lat))*0.07 + min(lat)+0.1
-  showlonlogo1 <- (max(lon) - min(lon))*0.25 + min(lon)-1
-  showlatlogo2 <- showlatlogo1+0.5
-  showlonlogo2 <- showlonlogo1+1.5
+  showlonlogo1 <- (max(lon) - min(lon))*0.25 + min(lon)-1.2
+  showlatlogo2 <- showlatlogo1+1
+  showlonlogo2 <- showlonlogo1+1
   rasterImage(g, showlonlogo1, showlatlogo1, showlonlogo2, showlatlogo2)
 
     #Leyenda de la gráfica

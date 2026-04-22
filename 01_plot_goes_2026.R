@@ -26,9 +26,15 @@ setwd("F:/RRQPEF/pb/C13")
 # FUNCIONES ORIGINALES
 # =========================
 #-----------------------------
-source('F:/Recuperacion Orden 10412/Documents/Goes_R/goes-r-processing/aux_funcs.r')
-source('F:/Recuperacion Orden 10412/Documents/Goes_R/goes-r-processing/goes_func.r')
-source('F:/Recuperacion Orden 10412/Documents/Goes_R/goes-r-processing/goes_graphs.r')
+ruta_base <- "F:/Recuperacion Orden 10412/Documents/Goes_R/goes-r-processing"
+
+# Funciones
+source(file.path(ruta_base, "functions", "aux_funcs.r"))
+source(file.path(ruta_base, "functions", "goes_func.r"))
+source(file.path(ruta_base, "functions", "goes_graphs.r"))
+
+# Logo
+logo <- readPNG(file.path(ruta_base, "logo", "Logo.png"))
 
 
 # Listar archivos
@@ -57,7 +63,7 @@ corte <- c(-93, -87.5, 13, 18.5)
 # =========================
 # LOOP PRINCIPAL
 # =========================
-
+i=1
 for (i in 1:length(archivos)){
   
   inp <- archivos[i]
@@ -107,7 +113,7 @@ for (i in 1:length(archivos)){
   
   png(fig, width = (741*3), height = (638*3), res = 300)
   
-  g16.graph(inp, dat, lon, lat, bnd, shp)
+  g16.graph(inp, dat, lon, lat, bnd, shp, g=logo)
   
   dev.off()
  
